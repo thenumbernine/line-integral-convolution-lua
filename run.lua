@@ -206,7 +206,7 @@ function App:update()
 	self.state:draw{
 		viewport = {0, 0, self.stateSize, self.stateSize},
 		callback = function()
-			gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+			gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 			self.updateSceneObj.texs[1] = self.noise:prev()
 			self.updateSceneObj.uniforms.offset = {math.random(), math.random()}
 			self.updateSceneObj:draw()
@@ -215,7 +215,7 @@ function App:update()
 
 	self.state:swap()
 	self.noise:swap()
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 	self.drawSceneObj.texs[1] = self.state:prev()
 	self.drawSceneObj.uniforms.mvProjMat = self.view.mvProjMat.ptr
